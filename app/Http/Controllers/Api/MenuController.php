@@ -29,16 +29,6 @@ class MenuController extends Controller
                 'name' => 'User Management',
                 'path' => '/users',
                 'icon' => 'users',
-                'children' => array_filter([
-                    $user->can('view-users') ? [
-                        'name' => 'Users List',
-                        'path' => '/users',
-                    ] : null,
-                    $user->can('create-user') ? [
-                        'name' => 'Add User',
-                        'path' => '/users/create',
-                    ] : null,
-                ]),
             ];
         }
 
@@ -47,16 +37,6 @@ class MenuController extends Controller
                 'name' => 'Role Management',
                 'path' => '/roles',
                 'icon' => 'shield',
-                'children' => array_filter([
-                    $user->can('view-roles') ? [
-                        'name' => 'Roles List',
-                        'path' => '/roles',
-                    ] : null,
-                    $user->can('create-role') ? [
-                        'name' => 'Add Role',
-                        'path' => '/roles/create',
-                    ] : null,
-                ]),
             ];
         }
 
